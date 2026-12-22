@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cyber Academy</title>
+<style>
+:root{--bg:#0f172a;--panel:#1e293b;--deep:#020617;--text:#e2e8f0;--accent:#22d3ee;--line:#334155;--head:#0b3d5c}
+body.light{--bg:#f1f5f9;--panel:#fff;--deep:#e2e8f0;--text:#0f172a;--accent:#0e7490;--line:#cbd5e1;--head:#cffafe}
+html{scroll-behavior:smooth;scroll-padding-top:110px}
+*{box-sizing:border-box}
+body{font-family:Arial,sans-serif;margin:0;background:var(--bg);color:var(--text);line-height:1.7;transition:background .4s,color .4s}
+#progress{position:fixed;top:0;left:0;height:4px;width:0;background:linear-gradient(90deg,#22d3ee,#a855f7);z-index:30}
+nav{position:sticky;top:0;z-index:20;background:var(--deep);padding:8px;display:flex;flex-wrap:wrap;gap:4px;justify-content:center;align-items:center;border-bottom:2px solid var(--accent)}
+nav a{color:var(--text);text-decoration:none;font-weight:bold;font-size:.85em;padding:2px 8px;border-radius:6px}
+nav a.active{background:var(--accent);color:var(--deep)}
+button{background:var(--accent);color:var(--deep);border:0;border-radius:8px;padding:10px 16px;font-weight:bold;cursor:pointer;font-size:.95em;transition:transform .15s}
+button:hover{transform:translateY(-2px)}
+button:disabled{opacity:.5;cursor:default}
+button.ghost{background:transparent;color:var(--text);border:2px solid var(--line)}
+header{position:relative;overflow:hidden;text-align:center;padding:70px 20px;background:#04111f;color:#e2e8f0}
+canvas{position:absolute;inset:0;width:100%;height:100%;opacity:.35}
+header>div{position:relative}
+header h1{font-size:2.5em;margin:0;color:#22d3ee;text-shadow:0 0 18px #22d3ee}
+#typed{min-height:1.7em;font-family:monospace}
+#xpbox{max-width:360px;margin:20px auto 0;font-weight:bold}
+.meter{height:12px;background:#33415588;border-radius:6px;overflow:hidden}
+.meter i{display:block;height:100%;width:0;background:#22c55e;transition:width .4s,background .4s}
+section{max-width:900px;margin:0 auto;padding:35px 18px;opacity:0;transform:translateY(30px);transition:.6s}
+section.show{opacity:1;transform:none}
+h2{color:var(--accent);border-bottom:2px solid var(--accent);padding-bottom:6px}
+.cards{display:flex;flex-wrap:wrap;gap:15px}
+.flip{flex:1 1 240px;height:180px;perspective:900px;cursor:pointer;background:none;padding:0;color:var(--text);text-align:center}
+.flip>span{display:block;position:relative;height:100%;transform-style:preserve-3d;transition:transform .6s}
+.flip.on>span{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:var(--panel);border-radius:12px;border-top:4px solid var(--accent);display:flex;flex-direction:column;justify-content:center;padding:16px}
+.back{transform:rotateY(180deg)}
+.big{font-size:2.6em}
+.box{background:var(--panel);border-radius:12px;padding:18px}
+input[type=text],input[type=password],textarea{width:100%;padding:12px;border-radius:8px;border:2px solid var(--line);background:var(--deep);color:var(--text);font-size:1em}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0;align-items:center}
+.opt{display:block;width:100%;text-align:start;margin:8px 0}
+.ok{background:#22c55e!important;color:#052e16!important}
+.no{background:#ef4444!important;color:#fff!important}
+#term{background:#000;color:#4ade80;font-family:monospace;border-radius:10px;padding:12px;direction:ltr;text-align:left}
+#out{height:220px;overflow-y:auto;white-space:pre-wrap}
+#cmd{background:transparent;border:0;color:#4ade80;font-family:monospace;font-size:16px;width:100%;outline:none;border-top:1px solid #166534;padding-top:8px}
+label.check{display:block;padding:8px;border-bottom:1px solid var(--line);cursor:pointer}
+table{width:100%;border-collapse:collapse;background:var(--panel)}
+th,td{border:1px solid var(--line);padding:10px;text-align:center}
+th{background:var(--head);color:var(--accent);cursor:pointer}
+details{background:var(--panel);padding:12px 16px;border-radius:8px;margin-bottom:10px}
+summary{cursor:pointer;font-weight:bold;color:var(--accent)}
+a.link{color:var(--accent)}
+#toast{position:fixed;bottom:20px;left:50%;transform:translate(-50%,150px);background:#a855f7;color:#fff;padding:10px 20px;border-radius:30px;font-weight:bold;transition:.4s;z-index:40;white-space:nowrap;visibility:hidden}
+#toast.on{transform:translate(-50%,0);visibility:visible}
+footer{text-align:center;padding:25px;background:var(--deep);border-top:2px solid var(--accent)}
+</style>
+</head>
+<body>
+<div id="progress"></div>
+<nav id="nav"></nav>
+
+<header>
+  <canvas id="matrix"></canvas>
+  <div>
+    <h1>Cyber Academy</h1>
+    <p id="typed"></p>
+    <div id="xpbox"><span id="rank"></span><div class="meter"><i id="xp"></i></div></div>
+  </div>
+</header>
+
+<section id="threats"><h2 data-t="Top Threats (tap a card)|أخطر التهديدات (اضغط على البطاقة)"></h2><div class="cards" id="cards"></div></section>
+
+<section id="phish"><h2 data-t="Spot the Phishing|اكتشف رسالة التصيّد"></h2><div class="box" id="phishBox"></div></section>
+
+<section id="quiz"><h2 data-t="Quiz Challenge|تحدي الأسئلة"></h2><div class="box" id="quizBox"></div></section>
+
+<section id="password"><h2 data-t="Password Lab|مختبر كلمات المرور"></h2>
+  <div class="box">
+    <p data-t="Checked only in your browser. Do not type a real password.|الفحص داخل متصفحك فقط. لا تكتب كلمة مرور حقيقية."></p>
+    <input type="password" id="pass" dir="ltr" autocomplete="off">
+    <div class="meter"><i id="bar"></i></div>
+    <p id="result"></p>
+    <div class="row">
+      <button id="show" data-t="Show / Hide|إظهار / إخفاء"></button>
+      <button id="gen" data-t="Generate strong password|ولّد كلمة قوية"></button>
+      <button id="copy" class="ghost" data-t="Copy|نسخ"></button>
+    </div>
+  </div>
+</section>
+
+<section id="cipher"><h2 data-t="Caesar Cipher|تشفير قيصر"></h2>
+  <div class="box">
+    <textarea id="plain" rows="2" dir="ltr">Hello Hacker</textarea>
+    <div class="row"><span data-t="Shift|الإزاحة"></span><input type="range" id="shift" min="0" max="25" value="3"><b id="shiftVal"></b></div>
+    <p dir="ltr" id="secret" style="font-family:monospace;font-size:1.2em;overflow-wrap:anywhere"></p>
+    <small data-t="Encrypts English letters only. Old and weak: for learning.|يشفّر الحروف الإنجليزية فقط. طريقة قديمة وضعيفة، للتعلّم فقط."></small>
+  </div>
+</section>
+
+<section id="terminal"><h2 data-t="Practice Terminal (simulation)|طرفية تدريبية (محاكاة)"></h2>
+  <p data-t="Type help to start. Find the hidden flag!|اكتب help للبدء، وابحث عن العلم المخفي!"></p>
+  <div id="term"><div id="out"></div><input id="cmd" placeholder="$ help" autocapitalize="off" autocomplete="off" spellcheck="false"></div>
+</section>
+
+<section id="check"><h2 data-t="Your Security Score|درجة أمانك"></h2><div class="box"><div id="checks"></div><p id="score"></p><div class="meter"><i id="scoreBar"></i></div></div></section>
+
+<section id="compare"><h2 data-t="Attack Comparison (tap a header to sort)|مقارنة الهجمات (اضغط العنوان للترتيب)"></h2><table id="table"></table></section>
+
+<section id="faq"><h2 data-t="FAQ|أسئلة شائعة"></h2><input type="text" id="search"><div id="faqList" style="margin-top:12px"></div></section>
+
+<section id="links"><h2 data-t="Learning Resources|مصادر التعلّم"></h2><ul>
+  <li><a class="link" href="https://tryhackme.com" target="_blank" rel="noopener">TryHackMe</a></li>
+  <li><a class="link" href="https://owasp.org" target="_blank" rel="noopener">OWASP</a></li>
+  <li><a class="link" href="https://www.cisa.gov" target="_blank" rel="noopener">CISA</a></li>
+</ul></section>
+
+<footer><p>Made by <b style="color:var(--accent)">AHD EL ZERO</b></p></footer>
+<div id="toast"></div>
+
+<script>
+var $ = function (id) { return document.getElementById(id); };
+var lang = "en";
+function T(s) { return s.split("|")[lang === "en" ? 0 : 1]; }
+function load(k, d) { try { return JSON.parse(localStorage.getItem(k)) || d; } catch (e) { return d; } }
+function save(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+
+/* ---------- XP ---------- */
+var done = load("cyberDone", {});
+function award(key, pts) {
+  if (done[key]) return;
+  done[key] = pts; save("cyberDone", done); drawXP();
+  toast("+" + pts + " XP");
+}
+function drawXP() {
+  var x = 0; for (var k in done) x += done[k];
+  var rank = x >= 200 ? "Cyber Hero|بطل السايبر" : x >= 100 ? "Defender|مُدافع" : "Beginner|مبتدئ";
+  $("rank").textContent = T(rank) + " — " + x + " XP";
+  $("xp").style.width = Math.min(x / 2.5, 100) + "%";
+}
+var toastTimer;
+function toast(m) {
+  $("toast").textContent = m; $("toast").className = "on";
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function () { $("toast").className = ""; }, 1800);
+}
+
+/* ---------- Threat cards ---------- */
+var threats = [
+  ["🎣","Phishing|التصيّد","Fake messages that steal your password. Check the sender and the link.|رسائل مزيفة تسرق كلمة مرورك. تحقق من المرسل والرابط."],
+  ["🦠","Malware|البرمجيات الخبيثة","Software that damages or spies. Update and use antivirus.|برامج تضر جهازك أو تتجسس. حدّث واستخدم مضاد الفيروسات."],
+  ["🔒","Ransomware|برامج الفدية","Encrypts files for money. Keep offline backups.|تشفّر ملفاتك مقابل المال. احتفظ بنسخ احتياطية منفصلة."],
+  ["🎭","Social Engineering|الهندسة الاجتماعية","Tricking people, not machines. Verify before you trust.|خداع الناس لا الأجهزة. تحقق قبل أن تثق."]
+];
+var seen = {};
+function drawCards() {
+  $("cards").innerHTML = "";
+  threats.forEach(function (t, i) {
+    var b = document.createElement("button");
+    b.className = "flip";
+    b.innerHTML = '<span><span class="face"><span class="big">' + t[0] + '</span><b>' + T(t[1]) + '</b></span><span class="face back">' + T(t[2]) + '</span></span>';
+    b.onclick = function () {
+      b.classList.toggle("on"); seen[i] = 1;
+      if (Object.keys(seen).length === threats.length) award("cards", 20);
+    };
+    $("cards").appendChild(b);
+  });
+}
+
+/* ---------- Games ---------- */
+var mails = [
+  ["From: security@paypa1-alert.com\nYour account is locked! Click in 1 hour or lose it.", 1, "Fake domain (1 instead of l) and urgency.|نطاق مزيف (الرقم 1 بدل l) واستعجال."],
+  ["From: your teacher\nTomorrow's class starts at 10:00. No action needed.", 0, "No link, no request, no pressure.|لا رابط ولا طلب ولا ضغط."],
+  ["SMS: You won a free phone! Send your bank code to receive it.", 1, "No one legitimate asks for your code.|لا توجد جهة موثوقة تطلب رمزك."],
+  ["From: IT Support\nReply with your password so we can fix your mailbox.", 1, "Real support never asks for your password.|الدعم الحقيقي لا يطلب كلمة مرورك."]
+];
+var questions = [
+  ["What does the C in CIA triad mean?|ماذا يعني الحرف C في مثلث CIA؟", ["Confidentiality|السرية","Control|التحكم","Computer|الحاسوب"], 0],
+  ["Which is the strongest password?|أي كلمة مرور أقوى؟", ["123456789|123456789","Ahmed2005|Ahmed2005","river-Lamp7-cloud-Tea|river-Lamp7-cloud-Tea"], 2],
+  ["What does 2FA add?|ماذا تضيف المصادقة الثنائية؟", ["A faster internet|إنترنت أسرع","A second proof of identity|إثبات هوية ثانياً","More storage|مساحة أكبر"], 1],
+  ["Best defense against ransomware?|أفضل حماية من برامج الفدية؟", ["Backups|النسخ الاحتياطي","Dark mode|الوضع الليلي","Restarting|إعادة التشغيل"], 0],
+  ["Which port does HTTPS use by default?|ما المنفذ الافتراضي لـ HTTPS؟", ["21|21","80|80","443|443"], 2]
+];
+function game(box, list, key, pts, render) {
+  var i = 0, score = 0, picked = null;
+  function draw() {
+    var el = $(box); el.innerHTML = "";
+    function add(tag, text, cls) { var e = document.createElement(tag); e.textContent = text; if (cls) e.className = cls; el.appendChild(e); return e; }
+    if (i >= list.length) {
+      add("h3", "🏆 " + score + " / " + list.length);
+      add("button", T("Play again|العب مجدداً")).onclick = function () { i = 0; score = 0; picked = null; draw(); };
+      if (score >= list.length - 1) award(key, pts);
+      return;
+    }
+    var q = render(list[i]);
+    add("small", (i + 1) + " / " + list.length);
+    add("p", q.text).style.whiteSpace = "pre-line";
+    q.options.forEach(function (o, n) {
+      var b = add("button", o, "opt ghost");
+      if (picked !== null) {
+        b.disabled = true;
+        if (n === q.answer) b.className = "opt ok";
+        else if (n === picked) b.className = "opt no";
+      }
+      b.onclick = function () { picked = n; if (n === q.answer) score++; draw(); };
+    });
+    if (picked !== null) {
+      if (q.why) add("p", "💡 " + q.why);
+      add("button", T("Next|التالي")).onclick = function () { i++; picked = null; draw(); };
+    }
+  }
+  return draw;
+}
+var drawPhish = game("phishBox", mails, "phish", 60, function (m) {
+  return { text: m[0], options: [T("✅ Safe|✅ آمنة"), T("🚨 Phishing|🚨 تصيّد")], answer: m[1], why: T(m[2]) };
+});
+var drawQuiz = game("quizBox", questions, "quiz", 80, function (q) {
+  return { text: T(q[0]), options: q[1].map(T), answer: q[2] };
+});
+
+/* ---------- Password ---------- */
+function checkPass() {
+  var p = $("pass").value, s = 0;
+  if (p.length >= 8) s++;
+  if (p.length >= 12) s++;
+  if (/[a-z]/.test(p) && /[A-Z]/.test(p)) s++;
+  if (/[0-9]/.test(p)) s++;
+  if (/[^a-zA-Z0-9]/.test(p)) s++;
+  var common = /^(123456|password|qwerty|azerty|111111)/i.test(p);
+  var level = common || p.length < 8 || s <= 2 ? 0 : s <= 4 ? 1 : 2;
+  $("bar").style.width = p ? ["33%","66%","100%"][level] : "0";
+  $("bar").style.background = ["#ef4444","#f59e0b","#22c55e"][level];
+  var tips = [];
+  if (p.length < 12) tips.push(T("use 12+ characters|استخدم 12 حرفاً أو أكثر"));
+  if (!/[A-Z]/.test(p)) tips.push(T("add capitals|أضف حروفاً كبيرة"));
+  if (!/[0-9]/.test(p)) tips.push(T("add numbers|أضف أرقاماً"));
+  if (!/[^a-zA-Z0-9]/.test(p)) tips.push(T("add symbols|أضف رموزاً"));
+  if (common) tips.push(T("avoid common words|تجنب الكلمات الشائعة"));
+  $("result").textContent = p ? T(["Weak|ضعيفة","Medium|متوسطة","Strong|قوية"][level]) + (tips.length ? " — " + tips.join(", ") : "") : "";
+  if (p && level === 2) award("pass", 30);
+}
+$("pass").oninput = checkPass;
+$("show").onclick = function () { $("pass").type = $("pass").type === "password" ? "text" : "password"; };
+$("gen").onclick = function () {
+  var c = "abcdefghijkmnpqrstuvwxyzABCDEFGHJKLMNPQRSTUVWXYZ23456789!@#$%&*?";
+  var r = new Uint32Array(16); crypto.getRandomValues(r);
+  var out = ""; for (var i = 0; i < 16; i++) out += c[r[i] % c.length];
+  $("pass").value = out; $("pass").type = "text"; checkPass();
+};
+$("copy").onclick = function () {
+  var v = $("pass").value; if (!v) return;
+  var fail = function () { toast(T("Copy failed|تعذر النسخ")); };
+  if (!navigator.clipboard) return fail();
+  navigator.clipboard.writeText(v).then(function () { toast(T("Copied|تم النسخ")); }, fail);
+};
+
+/* ---------- Caesar ---------- */
+function cipher() {
+  var k = Number($("shift").value);
+  $("shiftVal").textContent = k;
+  $("secret").textContent = $("plain").value.replace(/[a-z]/gi, function (ch) {
+    var base = ch <= "Z" ? 65 : 97;
+    return String.fromCharCode((ch.charCodeAt(0) - base + k) % 26 + base);
+  });
+}
+$("plain").oninput = cipher; $("shift").oninput = cipher;
+
+/* ---------- Terminal ---------- */
+var cmds = {
+  help: "Commands: help, whoami, ls, cat notes.txt, cat .secret, ls -a, scan, clear",
+  whoami: "student",
+  ls: "notes.txt",
+  "ls -a": ".secret  notes.txt",
+  "cat notes.txt": "Hint: some files are hidden...",
+  "cat .secret": "FLAG{curiosity_is_your_superpower}",
+  scan: "Simulated scan of training-lab\n22/tcp  open  ssh\n80/tcp  open  http\n443/tcp open  https"
+};
+$("cmd").onkeydown = function (e) {
+  if (e.key !== "Enter") return;
+  var c = this.value.trim().toLowerCase(); this.value = "";
+  if (c === "clear") { $("out").textContent = ""; return; }
+  $("out").textContent += "$ " + c + "\n" + (cmds.hasOwnProperty(c) ? cmds[c] : "command not found") + "\n";
+  $("out").scrollTop = $("out").scrollHeight;
+  if (c === "cat .secret") award("flag", 50);
+};
+
+/* ---------- Checklist ---------- */
+var items = ["I use a different password for each account|أستخدم كلمة مختلفة لكل حساب","2FA is enabled|فعّلت المصادقة الثنائية","My system is updated|نظامي محدّث","I have a backup|لدي نسخة احتياطية","I check links before clicking|أفحص الروابط قبل الضغط"];
+var ticked = load("cyberChecks", []);
+function drawChecks() {
+  $("checks").innerHTML = "";
+  items.forEach(function (t, i) {
+    var l = document.createElement("label"); l.className = "check";
+    var c = document.createElement("input"); c.type = "checkbox"; c.checked = !!ticked[i];
+    c.onchange = function () { ticked[i] = c.checked; save("cyberChecks", ticked); scoreNow(); };
+    l.appendChild(c); l.appendChild(document.createTextNode(" " + T(t))); $("checks").appendChild(l);
+  });
+  scoreNow();
+}
+function scoreNow() {
+  var n = ticked.filter(Boolean).length, pc = n * 20;
+  $("score").textContent = pc + "%";
+  $("scoreBar").style.width = pc + "%";
+  $("scoreBar").style.background = pc < 50 ? "#ef4444" : pc < 100 ? "#f59e0b" : "#22c55e";
+}
+
+/* ---------- Table ---------- */
+var head = ["Attack|الهجوم","Goal|الهدف","Protection|الحماية"];
+var rows = [
+  ["Phishing|التصيّد","Steal login data|سرقة بيانات الدخول","Never click suspicious links|لا تضغط روابط مشبوهة"],
+  ["Malware|البرمجيات الخبيثة","Damage or spy|الإضرار أو التجسس","Antivirus and updates|مضاد فيروسات وتحديثات"],
+  ["Ransomware|برامج الفدية","Extort money|ابتزاز المال","Regular backups|نسخ احتياطي منتظم"]
+];
+var sortCol = -1, asc = true;
+function drawTable() {
+  var list = rows.slice();
+  if (sortCol >= 0) list.sort(function (a, b) { return T(a[sortCol]).localeCompare(T(b[sortCol])) * (asc ? 1 : -1); });
+  $("table").innerHTML = "<tr>" + head.map(function (h) { return "<th>" + T(h) + " ↕</th>"; }).join("") + "</tr>" +
+    list.map(function (r) { return "<tr>" + r.map(function (c) { return "<td>" + T(c) + "</td>"; }).join("") + "</tr>"; }).join("");
+  $("table").querySelectorAll("th").forEach(function (th, i) {
+    th.onclick = function () { asc = sortCol === i ? !asc : true; sortCol = i; drawTable(); };
+  });
+}
+
+/* ---------- FAQ ---------- */
+var faqs = [
+  ["What is Cybersecurity?|ما الأمن السيبراني؟","Protecting devices, networks and data: confidentiality, integrity, availability.|حماية الأجهزة والشبكات والبيانات: السرية والسلامة والتوافر."],
+  ["What is 2FA?|ما المصادقة الثنائية؟","A second step after your password, such as a code.|خطوة ثانية بعد كلمة المرور، مثل رمز."],
+  ["Why update software?|لماذا نحدّث البرامج؟","Updates fix security holes.|التحديثات تسد الثغرات الأمنية."],
+  ["Is public Wi-Fi safe?|هل شبكات Wi-Fi العامة آمنة؟","Not always. Avoid sensitive logins or use a VPN.|ليست دائماً. تجنب الحسابات الحساسة أو استخدم VPN."]
+];
+function drawFaq() {
+  var q = $("search").value.toLowerCase();
+  $("search").placeholder = T("🔍 Search...|🔍 ابحث...");
+  var found = faqs.filter(function (f) { return (T(f[0]) + T(f[1])).toLowerCase().indexOf(q) >= 0; });
+  $("faqList").innerHTML = found.map(function (f) { return "<details><summary>" + T(f[0]) + "</summary><p>" + T(f[1]) + "</p></details>"; }).join("") || T("No results|لا توجد نتائج");
+}
+$("search").oninput = drawFaq;
+
+/* ---------- Nav, language, theme ---------- */
+var links = [["threats","Threats|التهديدات"],["phish","Phishing|التصيّد"],["quiz","Quiz|الأسئلة"],["password","Password|كلمة المرور"],["cipher","Cipher|التشفير"],["terminal","Terminal|الطرفية"],["check","Score|درجتك"],["faq","FAQ|الأسئلة الشائعة"]];
+function drawNav() {
+  $("nav").innerHTML = links.map(function (l) { return '<a href="#' + l[0] + '">' + T(l[1]) + "</a>"; }).join("");
+  [["🌐 " + (lang === "en" ? "العربية" : "English"), function () { lang = lang === "en" ? "ar" : "en"; renderAll(); }],
+   ["🌓", function () { document.body.classList.toggle("light"); }]].forEach(function (x) {
+    var b = document.createElement("button"); b.textContent = x[0]; b.onclick = x[1];
+    b.style.padding = "4px 10px"; $("nav").appendChild(b);
+  });
+}
+function renderAll() {
+  document.documentElement.lang = lang;
+  document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+  document.querySelectorAll("[data-t]").forEach(function (e) { e.textContent = T(e.getAttribute("data-t")); });
+  drawNav(); drawXP(); drawCards(); drawPhish(); drawQuiz(); checkPass(); drawChecks(); drawTable(); drawFaq();
+}
+
+/* ---------- Effects ---------- */
+var tick = 0;
+setInterval(function () {
+  var s = T("Learn. Practice. Stay safe online.|تعلّم. تدرّب. ابقَ آمناً على الإنترنت.");
+  tick = (tick + 1) % (s.length + 25);
+  $("typed").textContent = s.slice(0, tick) + "▌";
+}, 90);
+
+var cv = $("matrix"), ctx = cv.getContext("2d"), drops = [];
+function size() {
+  cv.width = cv.offsetWidth; cv.height = cv.offsetHeight;
+  drops = []; for (var i = 0; i < cv.width / 16; i++) drops.push(Math.random() * cv.height / 16);
+}
+window.addEventListener("resize", size);
+setInterval(function () {
+  ctx.fillStyle = "rgba(4,17,31,.15)"; ctx.fillRect(0, 0, cv.width, cv.height);
+  ctx.fillStyle = "#22d3ee"; ctx.font = "14px monospace";
+  drops.forEach(function (y, i) {
+    ctx.fillText(Math.random() > .5 ? "1" : "0", i * 16, y * 16);
+    drops[i] = y * 16 > cv.height && Math.random() > .97 ? 0 : y + 1;
+  });
+}, 70);
+
+window.addEventListener("scroll", function () {
+  var max = document.documentElement.scrollHeight - innerHeight;
+  $("progress").style.width = (max > 0 ? scrollY / max * 100 : 0) + "%";
+  var current = "";
+  links.forEach(function (l) { if ($(l[0]).getBoundingClientRect().top < 200) current = l[0]; });
+  $("nav").querySelectorAll("a").forEach(function (a) { a.classList.toggle("active", a.hash === "#" + current); });
+});
+
+renderAll(); size(); cipher();
+var sections = document.querySelectorAll("section");
+if ("IntersectionObserver" in window) {
+  var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) e.target.classList.add("show"); }); });
+  sections.forEach(function (s) { io.observe(s); });
+} else sections.forEach(function (s) { s.classList.add("show"); });
+</script>
+</body>
+</html>
