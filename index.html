@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Cyber Academy</title>
 <style>
-:root{--bg:#0f172a;--panel:#1e293b;--deep:#020617;--text:#e2e8f0;--accent:#22d3ee;--line:#334155;--head:#0b3d5c}
-body.light{--bg:#f1f5f9;--panel:#fff;--deep:#e2e8f0;--text:#0f172a;--accent:#0e7490;--line:#cbd5e1;--head:#cffafe}
+:root{--bg:#07130f;--panel:#10241d;--deep:#020a07;--text:#e2e8f0;--accent:#34d399;--line:#24453a;--head:#0c3b2c}
+body.light{--bg:#f2f7f5;--panel:#fff;--deep:#e2e8f0;--text:#0f172a;--accent:#047857;--line:#c5d8d0;--head:#d1fae5}
 html{scroll-behavior:smooth;scroll-padding-top:110px}
 *{box-sizing:border-box}
 body{font-family:Arial,sans-serif;margin:0;background:var(--bg);color:var(--text);line-height:1.7;transition:background .4s,color .4s}
-#progress{position:fixed;top:0;left:0;height:4px;width:0;background:linear-gradient(90deg,#22d3ee,#a855f7);z-index:30}
+#progress{position:fixed;top:0;left:0;height:4px;width:0;background:linear-gradient(90deg,var(--accent),#a855f7);z-index:30}
 nav{position:sticky;top:0;z-index:20;background:var(--deep);padding:8px;display:flex;flex-wrap:wrap;gap:4px;justify-content:center;align-items:center;border-bottom:2px solid var(--accent)}
 nav a{color:var(--text);text-decoration:none;font-weight:bold;font-size:.85em;padding:2px 8px;border-radius:6px}
 nav a.active{background:var(--accent);color:var(--deep)}
@@ -18,10 +18,10 @@ button{background:var(--accent);color:var(--deep);border:0;border-radius:8px;pad
 button:hover{transform:translateY(-2px)}
 button:disabled{opacity:.5;cursor:default}
 button.ghost{background:transparent;color:var(--text);border:2px solid var(--line)}
-header{position:relative;overflow:hidden;text-align:center;padding:70px 20px;background:#04111f;color:#e2e8f0}
+header{position:relative;overflow:hidden;text-align:center;padding:70px 20px;background:#03100b;color:#e2e8f0}
 canvas{position:absolute;inset:0;width:100%;height:100%;opacity:.35}
 header>div{position:relative}
-header h1{font-size:2.5em;margin:0;color:#22d3ee;text-shadow:0 0 18px #22d3ee}
+header h1{font-size:2.5em;margin:0;color:var(--accent);text-shadow:0 0 18px var(--accent)}
 #typed{min-height:1.7em;font-family:monospace}
 #xpbox{max-width:360px;margin:20px auto 0;font-weight:bold}
 .meter{height:12px;background:#33415588;border-radius:6px;overflow:hidden}
@@ -55,6 +55,45 @@ a.link{color:var(--accent)}
 #toast{position:fixed;bottom:20px;left:50%;transform:translate(-50%,150px);background:#a855f7;color:#fff;padding:10px 20px;border-radius:30px;font-weight:bold;transition:.4s;z-index:40;white-space:nowrap;visibility:hidden}
 #toast.on{transform:translate(-50%,0);visibility:visible}
 footer{text-align:center;padding:25px;background:var(--deep);border-top:2px solid var(--accent)}
+.desk{border:0;width:100%;padding:0;background:none}
+.desk svg{width:100%;height:auto;display:block;border-radius:14px}
+#room{position:fixed;inset:0;z-index:35;background:radial-gradient(circle at 50% 0,#0b2a1d,#010403 70%);color:#4ade80;font-family:monospace;overflow-y:auto;display:none;padding:10px}
+#room.on{display:block}
+#room.alarm{animation:alarm .7s infinite}
+@keyframes alarm{50%{background:#450a0a}}
+.hud{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;align-items:center;max-width:1100px;margin:0 auto 10px}
+.wall{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px;max-width:1100px;margin:auto}
+.mon{background:#000;border:8px solid #1f2937;border-radius:12px;box-shadow:0 0 22px #22c55e44,0 12px 30px #000;overflow:hidden;position:relative}
+.mon:after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(#0000 0 2px,#0004 2px 4px)}
+.mon h4{margin:0;padding:4px 10px;background:#111827;font-size:.8em;direction:ltr;text-align:left}
+.mon canvas{position:static;display:block;width:100%;height:220px;opacity:1}
+#feed,#boot{direction:ltr;text-align:left;white-space:pre-wrap;overflow:hidden}
+#feed{height:220px;margin:0;padding:8px;font-size:12px;line-height:1.4}
+#mission{padding:12px;min-height:220px}
+#mission input{width:100%;padding:10px;background:#02140a;color:#4ade80;border:1px solid #22c55e;border-radius:6px;font:16px monospace;direction:ltr}
+#mission pre{direction:ltr;text-align:left;white-space:pre-wrap}
+#room button{background:#22c55e;color:#021207;margin:4px 0}
+#boot{max-width:700px;margin:15vh auto;font-size:15px}
+body[data-color=purple]{--accent:#c084fc}body.light[data-color=purple]{--accent:#7e22ce}body[data-color=orange]{--accent:#fb923c}body.light[data-color=orange]{--accent:#c2410c}body[data-color=blue]{--accent:#38bdf8}body.light[data-color=blue]{--accent:#0369a1}
+.dot{width:26px;height:26px;min-height:0;border-radius:50%;padding:0;flex:none;border:2px solid #fff}
+.flip{height:200px}
+.ico{width:70px;height:70px;margin:0 auto 8px;fill:none;stroke:var(--accent);stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 8px var(--accent))}
+#demo{margin-top:14px}
+.lane{position:relative;display:flex;justify-content:space-between;align-items:center;direction:ltr;margin:14px 0}
+.lane:before{content:"";position:absolute;left:60px;right:60px;top:50%;border-top:2px dashed var(--line)}
+.who{background:var(--deep);border:2px solid var(--accent);border-radius:12px;padding:10px;font-weight:bold;position:relative;z-index:1;font-size:.85em}
+.who.bad{border-color:#ef4444}
+.packet{position:absolute;left:70px;top:calc(50% - 9px);width:18px;height:18px;border-radius:50%;background:#ef4444;box-shadow:0 0 14px #ef4444;animation:fly 1.4s linear infinite}
+@keyframes fly{to{left:calc(100% - 90px)}}
+.blocked .packet{animation:none;left:50%;background:#22c55e;box-shadow:0 0 18px #22c55e}
+#cert{max-width:100%;border-radius:10px;display:none;margin-top:10px}
+@media(max-width:700px){nav{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;white-space:nowrap}nav>*{flex:none}}
+.step,.res{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px;margin-top:10px}
+.step{display:flex;gap:12px;cursor:pointer;align-items:flex-start}
+.step input{width:22px;height:22px;flex:none;accent-color:var(--accent)}
+.step.done{border-color:var(--accent)}
+.res{flex:1 1 240px;margin:0}
+#tipList li{margin-bottom:8px}
 </style>
 </head>
 <body>
@@ -70,7 +109,39 @@ footer{text-align:center;padding:25px;background:var(--deep);border-top:2px soli
   </div>
 </header>
 
-<section id="threats"><h2 data-t="Top Threats (tap a card)|أخطر التهديدات (اضغط على البطاقة)"></h2><div class="cards" id="cards"></div></section>
+<section id="hack"><h2 data-t="Hacker Room|غرفة الهاكر"></h2>
+  <button class="desk" id="deskBtn"><svg viewBox="0 0 700 360" role="img" aria-label="Hacker desk"><rect width="700" height="360" fill="#030b10"/><rect y="270" width="700" height="90" fill="#111827"/>
+<g fill="#000" stroke="#334155" stroke-width="7"><rect x="70" y="60" width="150" height="120" rx="6"/><rect x="245" y="35" width="210" height="160" rx="6"/><rect x="490" y="60" width="150" height="120" rx="6"/></g>
+<path d="M145 183v80M350 198v66M565 183v80" stroke="#334155" stroke-width="12"/><rect x="84" y="74" width="60" height="4" fill="#4ade80" opacity="0.6"/><rect x="84" y="85" width="92" height="4" fill="#4ade80" opacity="0.9"/><rect x="84" y="96" width="44" height="4" fill="#4ade80" opacity="0.6"/><rect x="84" y="107" width="80" height="4" fill="#4ade80" opacity="0.9"/><rect x="84" y="118" width="30" height="4" fill="#4ade80" opacity="0.6"/><rect x="84" y="129" width="70" height="4" fill="#4ade80" opacity="0.9"/><rect x="262" y="54" width="60" height="4" fill="#4ade80" opacity="0.6"/><rect x="262" y="65" width="92" height="4" fill="#4ade80" opacity="0.9"/><rect x="262" y="76" width="44" height="4" fill="#4ade80" opacity="0.6"/><rect x="262" y="87" width="80" height="4" fill="#4ade80" opacity="0.9"/><rect x="262" y="98" width="30" height="4" fill="#4ade80" opacity="0.6"/><rect x="262" y="109" width="70" height="4" fill="#4ade80" opacity="0.9"/><rect x="520" y="74" width="60" height="4" fill="#4ade80" opacity="0.6"/><rect x="520" y="85" width="92" height="4" fill="#4ade80" opacity="0.9"/><rect x="520" y="96" width="44" height="4" fill="#4ade80" opacity="0.6"/><rect x="520" y="107" width="80" height="4" fill="#4ade80" opacity="0.9"/><rect x="520" y="118" width="30" height="4" fill="#4ade80" opacity="0.6"/><rect x="520" y="129" width="70" height="4" fill="#4ade80" opacity="0.9"/>
+<rect x="250" y="290" width="292" height="48" rx="8" fill="#020617"/><rect x="262" y="298" width="18" height="7" rx="2" fill="var(--accent)" opacity=".5"/><rect x="285" y="298" width="18" height="7" rx="2" fill="var(--accent)" opacity=".5"/><rect x="308" y="298" width="18" height="7" rx="2" fill="var(--accent)" opacity=".5"/><rect x="331" y="298" width="18" height="7" rx="2" fill="var(--accent)" opacity=".5"/><rect x="354" y="298" width="18" height="7" rx="2" fill="var(--accent)" opacity=".5"/><rect x="377" y="298" width="18" height="7" rx="2" fill="var(--accent)" opacity=".5"/><rect x="400" y="298" width="18" height="7" rx="2" fill="var(--accent)" opacity=".5"/><rect x="423" y="298" width="18" height="7" rx="2" fill="var(--accent)" opacity=".5"/><rect x="446" y="298" width="18" height="7" rx="2" fill="var(--accent)" opacity=".5"/><rect x="469" y="298" width="18" height="7" rx="2" fill="var(--accent)" opacity=".5"/><rect x="492" y="298" width="18" height="7" rx="2" fill="var(--accent)" opacity=".5"/><rect x="515" y="298" width="18" height="7" rx="2" fill="var(--accent)" opacity=".5"/><rect x="262" y="309" width="18" height="7" rx="2" fill="var(--accent)" opacity=".5"/><rect x="285" y="309" width="18" height="7" rx="2" fill="var(--accent)" opacity=".5"/><rect x="308" y="309" width="18" height="7" rx="2" fill="var(--accent)" opacity=".5"/><rect x="331" y="309" width="18" height="7" rx="2" fill="var(--accent)" opacity=".5"/><rect x="354" y="309" width="18" height="7" rx="2" fill="var(--accent)" opacity=".5"/><rect x="377" y="309" width="18" height="7" rx="2" fill="var(--accent)" opacity=".5"/><rect x="400" y="309" width="18" height="7" rx="2" fill="var(--accent)" opacity=".5"/><rect x="423" y="309" width="18" height="7" rx="2" fill="var(--accent)" opacity=".5"/><rect x="446" y="309" width="18" height="7" rx="2" fill="var(--accent)" opacity=".5"/><rect x="469" y="309" width="18" height="7" rx="2" fill="var(--accent)" opacity=".5"/><rect x="492" y="309" width="18" height="7" rx="2" fill="var(--accent)" opacity=".5"/><rect x="515" y="309" width="18" height="7" rx="2" fill="var(--accent)" opacity=".5"/><rect x="262" y="320" width="18" height="7" rx="2" fill="var(--accent)" opacity=".5"/><rect x="285" y="320" width="18" height="7" rx="2" fill="var(--accent)" opacity=".5"/><rect x="308" y="320" width="18" height="7" rx="2" fill="var(--accent)" opacity=".5"/><rect x="331" y="320" width="18" height="7" rx="2" fill="var(--accent)" opacity=".5"/><rect x="354" y="320" width="18" height="7" rx="2" fill="var(--accent)" opacity=".5"/><rect x="377" y="320" width="18" height="7" rx="2" fill="var(--accent)" opacity=".5"/><rect x="400" y="320" width="18" height="7" rx="2" fill="var(--accent)" opacity=".5"/><rect x="423" y="320" width="18" height="7" rx="2" fill="var(--accent)" opacity=".5"/><rect x="446" y="320" width="18" height="7" rx="2" fill="var(--accent)" opacity=".5"/><rect x="469" y="320" width="18" height="7" rx="2" fill="var(--accent)" opacity=".5"/><rect x="492" y="320" width="18" height="7" rx="2" fill="var(--accent)" opacity=".5"/><rect x="515" y="320" width="18" height="7" rx="2" fill="var(--accent)" opacity=".5"/>
+<path d="M270 360q5-120 80-125t85 125z" fill="#000"/><circle cx="352" cy="222" r="38" fill="#000"/><path d="M314 225a38 38 0 0 1 76 0" fill="none" stroke="#22c55e" stroke-width="3" opacity=".7"/></svg></button>
+  <p data-t="A fictional simulation. Nothing real is scanned or attacked.|محاكاة خيالية. لا يتم فحص أو مهاجمة أي شيء حقيقي."></p>
+  <button id="enter" data-t="▶ Enter the room|◀ ادخل الغرفة"></button>
+</section>
+<div id="room">
+  <pre id="boot"></pre>
+  <div id="inside">
+    <div class="hud"><b id="timer"></b><span><button id="snd">🔇</button> <button id="exit">✖</button></span></div>
+    <div class="wall">
+      <div class="mon"><h4>GLOBAL THREAT MAP (simulated)</h4><canvas id="map"></canvas></div>
+      <div class="mon"><h4>LAB NETWORK</h4><canvas id="net"></canvas></div>
+      <div class="mon"><h4>LIVE FEED (type on your keyboard)</h4><pre id="feed"></pre></div>
+      <div class="mon"><h4>MISSION</h4><div id="mission"></div></div>
+    </div>
+  </div>
+</div>
+
+<section id="learn"><h2 data-t="Understand Cybersecurity|افهم الأمن السيبراني"></h2><div id="topics"></div></section>
+
+<section id="start"><h2 data-t="How to Start: Roadmap|كيف تبدأ: خارطة الطريق"></h2>
+  <p data-t="Tick each step when you finish it. Times are rough, at about 1 hour a day.|علّم كل خطوة عند إنهائها. المدد تقريبية، بمعدل ساعة يومياً."></p>
+  <p><bdi id="roadText" dir="ltr"></bdi></p><div class="meter"><i id="roadBar"></i></div><div id="road"></div></section>
+
+<section id="tips"><h2 data-t="Tips|نصائح"></h2><div class="box"><ul id="tipList"></ul></div></section>
+
+<section id="resources"><h2 data-t="Learning Resources|مصادر التعلّم"></h2><div class="row" id="filters"></div><div class="cards" id="res"></div></section>
+
+<section id="threats"><h2 data-t="Top Threats (tap a card)|أخطر التهديدات (اضغط على البطاقة)"></h2><div class="cards" id="cards"></div><div id="demo" aria-live="polite"></div></section>
 
 <section id="phish"><h2 data-t="Spot the Phishing|اكتشف رسالة التصيّد"></h2><div class="box" id="phishBox"></div></section>
 
@@ -108,13 +179,15 @@ footer{text-align:center;padding:25px;background:var(--deep);border-top:2px soli
 
 <section id="compare"><h2 data-t="Attack Comparison (tap a header to sort)|مقارنة الهجمات (اضغط العنوان للترتيب)"></h2><table id="table"></table></section>
 
+<section id="certificate"><h2 data-t="Your Certificate|شهادتك"></h2><div class="box">
+  <p data-t="Collect 200 XP to unlock it.|اجمع 200 نقطة XP لفتحها."></p>
+  <input type="text" id="certName" maxlength="24">
+  <div class="row"><button id="makeCert" data-t="Create certificate|أنشئ الشهادة"></button><a id="dl" class="link" download="cyber-certificate.png" hidden data-t="Download|تنزيل"></a></div>
+  <canvas id="cert" width="900" height="600" style="position:static;opacity:1;height:auto"></canvas></div></section>
+
 <section id="faq"><h2 data-t="FAQ|أسئلة شائعة"></h2><input type="text" id="search"><div id="faqList" style="margin-top:12px"></div></section>
 
-<section id="links"><h2 data-t="Learning Resources|مصادر التعلّم"></h2><ul>
-  <li><a class="link" href="https://tryhackme.com" target="_blank" rel="noopener">TryHackMe</a></li>
-  <li><a class="link" href="https://owasp.org" target="_blank" rel="noopener">OWASP</a></li>
-  <li><a class="link" href="https://www.cisa.gov" target="_blank" rel="noopener">CISA</a></li>
-</ul></section>
+
 
 <footer><p>Made by <b style="color:var(--accent)">AHD EL ZERO</b></p></footer>
 <div id="toast"></div>
@@ -148,10 +221,10 @@ function toast(m) {
 
 /* ---------- Threat cards ---------- */
 var threats = [
-  ["🎣","Phishing|التصيّد","Fake messages that steal your password. Check the sender and the link.|رسائل مزيفة تسرق كلمة مرورك. تحقق من المرسل والرابط."],
-  ["🦠","Malware|البرمجيات الخبيثة","Software that damages or spies. Update and use antivirus.|برامج تضر جهازك أو تتجسس. حدّث واستخدم مضاد الفيروسات."],
-  ["🔒","Ransomware|برامج الفدية","Encrypts files for money. Keep offline backups.|تشفّر ملفاتك مقابل المال. احتفظ بنسخ احتياطية منفصلة."],
-  ["🎭","Social Engineering|الهندسة الاجتماعية","Tricking people, not machines. Verify before you trust.|خداع الناس لا الأجهزة. تحقق قبل أن تثق."]
+  ['<svg class="ico" viewBox="0 0 64 64"><path d="M40 6v34a12 12 0 0 1-24 0v-6l7 7"/><circle cx="40" cy="6" r="3"/><rect x="44" y="40" width="16" height="12" rx="2"/><path d="m44 41 8 6 8-6"/></svg>',"Phishing|التصيّد","Fake messages that steal your password. Check the sender and the link.|رسائل مزيفة تسرق كلمة مرورك. تحقق من المرسل والرابط."],
+  ['<svg class="ico" viewBox="0 0 64 64"><ellipse cx="32" cy="36" rx="14" ry="18"/><path d="M24 20a8 8 0 0 1 16 0M32 28v26M18 30 6 24M18 40H4M20 48 9 58M46 30l12-6M46 40h14M44 48l11 10"/></svg>',"Malware|البرمجيات الخبيثة","Software that damages or spies. Update and use antivirus.|برامج تضر جهازك أو تتجسس. حدّث واستخدم مضاد الفيروسات."],
+  ['<svg class="ico" viewBox="0 0 64 64"><path d="M14 4h24l12 12v44H14zM38 4v12h12"/><rect x="21" y="34" width="22" height="18" rx="3"/><path d="M25 34v-4a7 7 0 0 1 14 0v4M32 41v5"/></svg>',"Ransomware|برامج الفدية","Encrypts files for money. Keep offline backups.|تشفّر ملفاتك مقابل المال. احتفظ بنسخ احتياطية منفصلة."],
+  ['<svg class="ico" viewBox="0 0 64 64"><circle cx="32" cy="14" r="9"/><path d="M14 58V46c0-10 8-18 18-18s18 8 18 18v12M32 30l-4 8 4 14 4-14z"/><path d="M4 8l10 8M60 8l-10 8"/></svg>',"Social Engineering|الهندسة الاجتماعية","Tricking people, not machines. Verify before you trust.|خداع الناس لا الأجهزة. تحقق قبل أن تثق."]
 ];
 var seen = {};
 function drawCards() {
@@ -161,11 +234,129 @@ function drawCards() {
     b.className = "flip";
     b.innerHTML = '<span><span class="face"><span class="big">' + t[0] + '</span><b>' + T(t[1]) + '</b></span><span class="face back">' + T(t[2]) + '</span></span>';
     b.onclick = function () {
-      b.classList.toggle("on"); seen[i] = 1;
+      b.classList.toggle("on"); seen[i] = 1; showDemo(i);
       if (Object.keys(seen).length === threats.length) award("cards", 20);
     };
     $("cards").appendChild(b);
   });
+}
+
+/* ---------- Attack demo ---------- */
+var demos = [
+  [["The attacker sends a fake bank email.|المهاجم يرسل رسالة بنك مزيفة.","You open a fake login page.|تفتح صفحة دخول مزيفة.","Your password goes to the attacker.|كلمة مرورك تصل إلى المهاجم."],["Check the sender and address|تحقق من المرسل والعنوان","Click quickly|اضغط بسرعة"]],
+  [["A free game is offered online.|تُعرض لعبة مجانية على الإنترنت.","It hides a spy program.|تخفي برنامج تجسس.","Your data is sent out.|تُرسل بياناتك للخارج."],["Install only from trusted sources|ثبّت من مصادر موثوقة فقط","Turn off the antivirus|أوقف مضاد الفيروسات"]],
+  [["A dangerous attachment is opened.|يُفتح مرفق خطير.","Files are encrypted one by one.|تُشفَّر الملفات واحداً تلو الآخر.","A ransom is demanded.|تُطلب فدية."],["Keep an offline backup|احتفظ بنسخة احتياطية منفصلة","Pay and hope|ادفع وتمنَّ"]],
+  [["A caller says: I am from IT.|متصل يقول: أنا من الدعم التقني.","He creates panic and urgency.|يصنع الذعر والاستعجال.","He asks for your code.|يطلب رمزك السري."],["Hang up and call the official number|أغلق واتصل بالرقم الرسمي","Give him the code|أعطه الرمز"]]
+];
+var blocked = {}, demoTimer, demoNow = -1;
+function showDemo(i) {
+  clearInterval(demoTimer); demoNow = i;
+  var d = demos[i], el = $("demo"), n = 0;
+  el.className = "box";
+  el.innerHTML = '<b>' + T(threats[i][1]) + '</b><div class="lane"><span class="who bad">' + T("Attacker|المهاجم") + '</span><i class="packet"></i><span class="who">' + T("You|أنت") + '</span></div><ol></ol><p>' + T("How do you stop it?|كيف توقف الهجوم؟") + '</p><div></div>';
+  var list = el.querySelector("ol"), opts = el.lastChild;
+  function step() { if (n < d[0].length) { var li = document.createElement("li"); li.textContent = T(d[0][n++]); list.appendChild(li); } else clearInterval(demoTimer); }
+  step(); demoTimer = setInterval(step, 1200);
+  [0, 1].sort(function () { return Math.random() - .5; }).forEach(function (k) {
+    var b = document.createElement("button"); b.className = "opt ghost"; b.textContent = T(d[1][k]);
+    b.onclick = function () {
+      if (k) { b.className = "opt no"; return; }
+      b.className = "opt ok"; el.className = "box blocked"; clearInterval(demoTimer);
+      blocked[i] = 1; toast(T("🛡️ Attack blocked!|🛡️ تم صد الهجوم!"));
+      if (Object.keys(blocked).length === demos.length) award("defend", 40);
+    };
+    opts.appendChild(b);
+  });
+}
+
+/* ---------- Certificate ---------- */
+$("makeCert").onclick = function () {
+  var x = 0; for (var k in done) x += done[k];
+  var name = $("certName").value.trim();
+  if (x < 200) return toast(x + " / 200 XP");
+  if (!name) return $("certName").focus();
+  var c = $("cert"), g = c.getContext("2d");
+  g.fillStyle = "#03100b"; g.fillRect(0, 0, 900, 600);
+  g.strokeStyle = "#34d399"; g.lineWidth = 8; g.strokeRect(25, 25, 850, 550);
+  g.textAlign = "center"; g.fillStyle = "#34d399"; g.font = "bold 54px sans-serif";
+  g.fillText(T("Cyber Academy|أكاديمية السايبر"), 450, 140);
+  g.fillStyle = "#e2e8f0"; g.font = "28px sans-serif"; g.fillText(T("Certificate of completion|شهادة إتمام"), 450, 210);
+  g.font = "bold 58px sans-serif"; g.fillText(name, 450, 330, 780);
+  g.font = "28px sans-serif"; g.fillText(x + " XP — " + new Date().toLocaleDateString("en-GB"), 450, 430);
+  c.style.display = "block"; $("dl").href = c.toDataURL("image/png"); $("dl").hidden = false;
+};
+
+/* ---------- Learning hub ---------- */
+var topics = [
+  ["🧱 The CIA triad|🧱 مثلث CIA","Three goals. Confidentiality: only the right people see the data. Integrity: nobody changes it without permission. Availability: it works when needed. Example: stealing a password breaks the first, editing a grade breaks the second, taking a site down breaks the third.|ثلاثة أهداف. السرية: لا يرى البيانات إلا المخوّل. السلامة: لا يغيّرها أحد دون إذن. التوافر: تعمل عند الحاجة. مثال: سرقة كلمة مرور تكسر الأول، وتعديل درجة يكسر الثاني، وإسقاط موقع يكسر الثالث."],
+  ["🌐 Networks|🌐 الشبكات","An IP address identifies a device. A port identifies a service on it (80 for HTTP, 443 for HTTPS, 22 for SSH). DNS turns a name into an IP address. A firewall decides which traffic passes.|عنوان IP يحدد الجهاز. والمنفذ يحدد الخدمة عليه (80 لـ HTTP و443 لـ HTTPS و22 لـ SSH). وDNS يحوّل الاسم إلى عنوان IP. والجدار الناري يقرر أي الاتصالات تمر."],
+  ["🔑 Encryption and hashing|🔑 التشفير والتجزئة","Encryption can be reversed with the right key. Hashing is one way: sites should store a salted, slow hash of your password, not the password itself.|التشفير يمكن عكسه بالمفتاح الصحيح. أما التجزئة (hash) فباتجاه واحد: على المواقع أن تخزّن تجزئة بطيئة مع ملح لكلمة مرورك، لا الكلمة نفسها."],
+  ["🕸️ Web attacks|🕸️ هجمات الويب","SQL injection: input is treated as a database command. Defense: prepared statements. XSS: a script is injected into a page. Defense: escape output.|حقن SQL: يُعامَل إدخال المستخدم كأمر لقاعدة البيانات. الدفاع: الاستعلامات المُعدّة. XSS: حقن سكربت داخل صفحة. الدفاع: ترميز المخرجات."],
+  ["👥 Career paths|👥 مجالات العمل","Blue team defends and monitors. Red team tests systems with permission. GRC handles rules and risk. Digital forensics investigates incidents.|الفريق الأزرق يدافع ويراقب. الفريق الأحمر يختبر الأنظمة بإذن. فريق الحوكمة (GRC) يهتم بالقوانين والمخاطر. والتحليل الجنائي الرقمي يحقق في الحوادث."]
+];
+var steps = [
+  ["1. Computer basics (2-3 weeks)|1. أساسيات الحاسوب (2-3 أسابيع)","Files, processes, users, Windows and how the internet works.|الملفات والعمليات والمستخدمون وWindows وكيف يعمل الإنترنت."],
+  ["2. Networking (1-2 months)|2. الشبكات (شهر إلى شهرين)","IP, ports, DNS, HTTP. Watch your own traffic with Wireshark.|IP والمنافذ وDNS وHTTP. راقب حركة شبكتك الخاصة بأداة Wireshark."],
+  ["3. Linux (1 month)|3. لينكس (شهر)","Install it in a virtual machine and practice the command line.|ثبّته في جهاز افتراضي وتدرّب على سطر الأوامر."],
+  ["4. Programming (ongoing)|4. البرمجة (مستمرة)","Python for small tools, SQL and JavaScript to understand web attacks.|Python للأدوات الصغيرة، وSQL وJavaScript لفهم هجمات الويب."],
+  ["5. Security basics (1 month)|5. أساسيات الأمن (شهر)","Threats, encryption, authentication and the OWASP Top 10.|التهديدات والتشفير والمصادقة وقائمة OWASP Top 10."],
+  ["6. Legal practice (ongoing)|6. تطبيق قانوني (مستمر)","Solve labs and CTF challenges, and write notes on each one.|حل المختبرات وتحديات CTF، ودوّن ملاحظات عن كل واحد."]
+];
+var tips = [
+  "Only test systems you own or have written permission to test.|لا تختبر إلا أنظمة تملكها أو لديك إذن مكتوب باختبارها.",
+  "A little every day beats one long session a week.|القليل كل يوم أفضل من جلسة طويلة في الأسبوع.",
+  "Learn how something works before learning to break it.|افهم كيف يعمل الشيء قبل أن تتعلم كيف تكسره.",
+  "Write your own notes and publish your projects on GitHub.|اكتب ملاحظاتك، وانشر مشاريعك على GitHub.",
+  "Learn technical English: most documentation uses it.|تعلّم الإنجليزية التقنية، فأغلب المراجع مكتوبة بها.",
+  "Try for 30 minutes before reading the solution.|حاول 30 دقيقة قبل قراءة الحل."
+];
+var resources = [
+  ["TryHackMe","https://tryhackme.com",0,"Guided rooms, free and paid.|غرف موجّهة، مجانية ومدفوعة."],
+  ["Cisco Networking Academy","https://www.netacad.com",0,"Networking and security courses.|دورات في الشبكات والأمن."],
+  ["Professor Messer","https://www.professormesser.com",0,"Free video courses for Network+ and Security+.|دروس فيديو مجانية لشهادتي Network+ وSecurity+."],
+  ["OverTheWire: Bandit","https://overthewire.org/wargames/bandit/",0,"Learn Linux by playing.|تعلّم لينكس باللعب."],
+  ["picoCTF","https://picoctf.org",1,"CTF challenges for students.|تحديات CTF للطلاب."],
+  ["PortSwigger Web Security Academy","https://portswigger.net/web-security",1,"Free web security labs.|مختبرات مجانية لأمن الويب."],
+  ["OWASP Top 10","https://owasp.org/www-project-top-ten/",1,"The main web risks.|أهم مخاطر تطبيقات الويب."],
+  ["Hack The Box","https://www.hackthebox.com",2,"Harder practice machines.|أجهزة تدريب أصعب."],
+  ["CISA","https://www.cisa.gov",2,"Security alerts and guidance.|تنبيهات وإرشادات أمنية."]
+];
+var levels = ["Beginner|مبتدئ","Intermediate|متوسط","Advanced|متقدم"], level = -1;
+var road = load("cyberRoad", []), openTopics = {};
+function drawRoad() {
+  $("road").innerHTML = "";
+  steps.forEach(function (t, i) {
+    var l = document.createElement("label"); l.className = "step" + (road[i] ? " done" : "");
+    l.innerHTML = '<input type="checkbox"><span><b>' + T(t[0]) + "</b><br>" + T(t[1]) + "</span>";
+    l.firstChild.checked = !!road[i];
+    l.firstChild.onchange = function () { road[i] = this.checked; save("cyberRoad", road); drawRoad(); };
+    $("road").appendChild(l);
+  });
+  var n = road.filter(Boolean).length;
+  $("roadText").textContent = n + " / " + steps.length;
+  $("roadBar").style.width = n / steps.length * 100 + "%";
+}
+function drawResources() {
+  $("filters").innerHTML = "";
+  [-1, 0, 1, 2].forEach(function (k) {
+    var b = document.createElement("button"); b.textContent = T(k < 0 ? "All|الكل" : levels[k]);
+    if (k !== level) b.className = "ghost";
+    b.onclick = function () { level = k; drawResources(); }; $("filters").appendChild(b);
+  });
+  $("res").innerHTML = resources.filter(function (r) { return level < 0 || r[2] === level; }).map(function (r) {
+    return '<div class="res"><a class="link" target="_blank" rel="noopener" href="' + r[1] + '"><b>' + r[0] + "</b></a><br><small>" + T(levels[r[2]]) + "</small><br>" + T(r[3]) + "</div>";
+  }).join("");
+}
+function drawLearn() {
+  $("topics").innerHTML = "";
+  topics.forEach(function (t, i) {
+    var d = document.createElement("details"); d.open = !!openTopics[i];
+    d.innerHTML = "<summary>" + T(t[0]) + "</summary><p>" + T(t[1]) + "</p>";
+    d.ontoggle = function () { openTopics[i] = d.open; };
+    $("topics").appendChild(d);
+  });
+  $("tipList").innerHTML = tips.map(function (t) { return "<li>" + T(t) + "</li>"; }).join("");
+  drawRoad(); drawResources();
 }
 
 /* ---------- Games ---------- */
@@ -339,7 +530,7 @@ function drawFaq() {
 $("search").oninput = drawFaq;
 
 /* ---------- Nav, language, theme ---------- */
-var links = [["threats","Threats|التهديدات"],["phish","Phishing|التصيّد"],["quiz","Quiz|الأسئلة"],["password","Password|كلمة المرور"],["cipher","Cipher|التشفير"],["terminal","Terminal|الطرفية"],["check","Score|درجتك"],["faq","FAQ|الأسئلة الشائعة"]];
+var links = [["hack","Hacker Room|غرفة الهاكر"],["learn","Learn|تعلّم"],["start","Start|ابدأ"],["tips","Tips|نصائح"],["resources","Resources|المصادر"],["threats","Threats|التهديدات"],["phish","Phishing|التصيّد"],["quiz","Quiz|الأسئلة"],["password","Password|كلمة المرور"],["cipher","Cipher|التشفير"],["terminal","Terminal|الطرفية"],["check","Score|درجتك"],["faq","FAQ|الأسئلة الشائعة"]];
 function drawNav() {
   $("nav").innerHTML = links.map(function (l) { return '<a href="#' + l[0] + '">' + T(l[1]) + "</a>"; }).join("");
   [["🌐 " + (lang === "en" ? "العربية" : "English"), function () { lang = lang === "en" ? "ar" : "en"; renderAll(); }],
@@ -347,12 +538,18 @@ function drawNav() {
     var b = document.createElement("button"); b.textContent = x[0]; b.onclick = x[1];
     b.style.padding = "4px 10px"; $("nav").appendChild(b);
   });
+  [["green","#34d399"],["purple","#c084fc"],["orange","#fb923c"],["blue","#38bdf8"]].forEach(function (c) {
+    var b = document.createElement("button"); b.className = "dot"; b.style.background = c[1]; b.title = c[0];
+    b.setAttribute("aria-label", c[0]); b.onclick = function () { setColor(c[0]); }; $("nav").appendChild(b);
+  });
 }
+function setColor(c) { document.body.setAttribute("data-color", c); save("cyberColor", c); }
+setColor(load("cyberColor", "green"));
 function renderAll() {
   document.documentElement.lang = lang;
   document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
   document.querySelectorAll("[data-t]").forEach(function (e) { e.textContent = T(e.getAttribute("data-t")); });
-  drawNav(); drawXP(); drawCards(); drawPhish(); drawQuiz(); checkPass(); drawChecks(); drawTable(); drawFaq();
+  drawNav(); drawLearn(); if (demoNow >= 0) showDemo(demoNow); $("certName").placeholder = T("Your nickname|لقبك"); drawXP(); drawCards(); drawPhish(); drawQuiz(); checkPass(); drawChecks(); drawTable(); drawFaq();
 }
 
 /* ---------- Effects ---------- */
@@ -370,8 +567,8 @@ function size() {
 }
 window.addEventListener("resize", size);
 setInterval(function () {
-  ctx.fillStyle = "rgba(4,17,31,.15)"; ctx.fillRect(0, 0, cv.width, cv.height);
-  ctx.fillStyle = "#22d3ee"; ctx.font = "14px monospace";
+  ctx.fillStyle = "rgba(3,16,11,.15)"; ctx.fillRect(0, 0, cv.width, cv.height);
+  ctx.fillStyle = getComputedStyle(document.body).getPropertyValue("--accent"); ctx.font = "14px monospace";
   drops.forEach(function (y, i) {
     ctx.fillText(Math.random() > .5 ? "1" : "0", i * 16, y * 16);
     drops[i] = y * 16 > cv.height && Math.random() > .97 ? 0 : y + 1;
@@ -386,6 +583,134 @@ window.addEventListener("scroll", function () {
   $("nav").querySelectorAll("a").forEach(function (a) { a.classList.toggle("active", a.hash === "#" + current); });
 });
 
+/* ---------- Hacker Room (simulation only) ---------- */
+var R = { timers: [], step: 0, left: 120, sound: false, audio: null, arcs: [], feed: [] };
+function beep(f, d) {
+  if (!R.sound) return;
+  var o = R.audio.createOscillator(), g = R.audio.createGain();
+  o.frequency.value = f; g.gain.value = .04; o.connect(g); g.connect(R.audio.destination);
+  o.start(); o.stop(R.audio.currentTime + (d || .06));
+}
+function every(fn, ms) { R.timers.push(setInterval(fn, ms)); }
+function stopRoom() { R.timers.forEach(clearInterval); R.timers = []; $("room").className = ""; document.body.style.overflow = ""; }
+function enterRoom() {
+  stopRoom(); $("room").className = "on"; document.body.style.overflow = "hidden";
+  $("inside").style.display = "none"; $("boot").style.display = "block"; $("boot").textContent = "";
+  var lines = ["CYBER-OS 4.2 booting...", "[ OK ] loading kernel", "[ OK ] mounting virtual lab", "[ OK ] encrypted tunnel (simulated)", "user: ghost", "password: ********", "ACCESS GRANTED. Welcome, ghost."], i = 0;
+  every(function () {
+    if (i < lines.length) { $("boot").textContent += lines[i++] + "\n"; beep(500 + i * 60); }
+    else { stopTimersOnly(); startWall(); }
+  }, 350);
+}
+function stopTimersOnly() { R.timers.forEach(clearInterval); R.timers = []; }
+function log(t) { R.feed.push(t); R.feed = R.feed.slice(-12); $("feed").textContent = R.feed.join("\n"); }
+function rnd(n) { return Math.floor(Math.random() * n); }
+function fit(c) { c.width = c.clientWidth; c.height = c.clientHeight; return c.getContext("2d"); }
+var land = [[[-165,65],[-60,75],[-55,50],[-80,25],[-100,18],[-125,40]],[[-80,10],[-35,-7],[-55,-35],[-72,-52],[-80,-5]],[[-17,20],[10,37],[32,31],[50,12],[40,-15],[20,-35],[10,0],[-15,10]],[[-10,37],[-5,58],[30,70],[60,60],[40,42],[20,37]],[[40,42],[60,70],[180,68],[140,45],[120,22],[105,10],[80,8],[60,25],[35,30]],[[115,-22],[145,-12],[153,-30],[135,-36],[115,-33]]];
+function inside(x, y, p) {
+  var r = false;
+  for (var i = 0, j = p.length - 1; i < p.length; j = i++)
+    if (p[i][1] > y !== p[j][1] > y && x < (p[j][0] - p[i][0]) * (y - p[i][1]) / (p[j][1] - p[i][1]) + p[i][0]) r = !r;
+  return r;
+}
+var mapDots = [];
+for (var la = 75; la > -55; la -= 4) for (var lo = -170; lo < 180; lo += 4)
+  if (land.some(function (p) { return inside(lo, la, p); })) mapDots.push([(lo + 180) / 360, (80 - la) / 140]);
+var nodes = [["Router",.5,.5],["PC-01",.15,.2],["PC-02",.15,.8],["Printer",.5,.12],["Camera",.5,.88],["VAULT",.84,.5]];
+function startWall() {
+  $("boot").style.display = "none"; $("inside").style.display = "block";
+  R.step = 0; R.left = 120; R.arcs = []; R.feed = [];
+  var map = $("map"), net = $("net"), m = fit(map), n = fit(net), t = 0;
+  log("> session started"); drawMission("");
+  every(function () {
+    t++;
+    var w = map.width, h = map.height;
+    m.fillStyle = "#000"; m.fillRect(0, 0, w, h);
+    m.fillStyle = "#14532d"; mapDots.forEach(function (d) { m.fillRect(d[0] * w, d[1] * h, 2, 2); });
+    if (t % 12 === 0) R.arcs.push({ a: mapDots[rnd(mapDots.length)], b: mapDots[rnd(mapDots.length)], p: 0 });
+    R.arcs = R.arcs.filter(function (c) { return c.p < 1.3; });
+    R.arcs.forEach(function (c) {
+      c.p += .025;
+      var x1 = c.a[0] * w, y1 = c.a[1] * h, x2 = c.b[0] * w, y2 = c.b[1] * h, cx = (x1 + x2) / 2, cy = Math.min(y1, y2) - 40;
+      m.strokeStyle = "#ef4444"; m.beginPath(); m.moveTo(x1, y1);
+      for (var q = 0; q <= Math.min(c.p, 1); q += .05) { var u = 1 - q; m.lineTo(u*u*x1 + 2*u*q*cx + q*q*x2, u*u*y1 + 2*u*q*cy + q*q*y2); }
+      m.stroke();
+      if (c.p >= 1) { m.beginPath(); m.arc(x2, y2, (c.p - 1) * 40, 0, 7); m.stroke(); }
+    });
+    var W = net.width, H = net.height;
+    n.fillStyle = "#000"; n.fillRect(0, 0, W, H); n.font = "12px monospace"; n.textAlign = "center";
+    nodes.forEach(function (d, i) {
+      var x = d[1] * W, y = d[2] * H, p = (t / 30 + i / 6) % 1;
+      if (i) {
+        n.strokeStyle = "#166534"; n.beginPath(); n.moveTo(W / 2, H / 2); n.lineTo(x, y); n.stroke();
+        n.fillStyle = "#86efac"; n.fillRect(W / 2 + (x - W / 2) * p - 2, H / 2 + (y - H / 2) * p - 2, 4, 4);
+      }
+      n.fillStyle = d[0] === "VAULT" ? "#ef4444" : "#2dd4bf";
+      n.beginPath(); n.arc(x, y, d[0] === "VAULT" ? 13 + 3 * Math.sin(t / 4) : 9, 0, 7); n.fill();
+      n.fillStyle = "#fff"; n.fillText(d[0], x, y + 30 > H ? y - 18 : y + 26);
+    });
+  }, 50);
+  every(function () {
+    var k = ["packet", "tcp/443", "firewall: drop", "dns lookup", "handshake ok"];
+    log("10.0." + rnd(9) + "." + rnd(254) + "  " + k[rnd(k.length)]);
+  }, 800);
+  every(function () {
+    if (R.step >= 4) return;
+    R.left--; $("timer").textContent = "⏱ TRACE " + R.left + "s";
+    $("room").className = R.left <= 20 ? "on alarm" : "on";
+    if (R.left <= 20) beep(880, .2);
+    if (R.left <= 0) { R.step = 9; drawMission(""); }
+  }, 1000);
+  $("timer").textContent = "⏱ TRACE 120s";
+}
+$("net").onclick = function (e) {
+  var b = this.getBoundingClientRect(), x = e.clientX - b.left, y = e.clientY - b.top;
+  nodes.forEach(function (d) {
+    if (Math.hypot(x - d[1] * b.width, y - d[2] * b.height) > 30) return;
+    log("> target " + d[0]); beep(700);
+    if (d[0] === "VAULT" && R.step === 0) { R.step = 1; drawMission(""); }
+    else if (d[0] !== "VAULT") log("  nothing useful here");
+  });
+};
+function drawMission(msg) {
+  var el = $("mission"); el.innerHTML = "";
+  function add(tag, text) { var e = document.createElement(tag); e.textContent = text; el.appendChild(e); return e; }
+  function go(label, fn) { add("button", label).onclick = function () { beep(900); fn(); }; }
+  if (R.step === 0) add("p", T("1/4: Find the red VAULT server on the network screen and tap it.|1/4: ابحث عن الخادم الأحمر VAULT في شاشة الشبكة واضغط عليه."));
+  else if (R.step === 1) { add("p", T("2/4: Scan the target.|2/4: افحص الهدف.")); go("nmap VAULT", function () { R.step = 2; log("> nmap VAULT"); log("  22/tcp open ssh"); log("  80/tcp open http"); drawMission(""); }); }
+  else if (R.step === 2) { add("p", T("3/4: Port 80 is open. Visit the web page.|3/4: المنفذ 80 مفتوح. افتح صفحة الويب.")); go("open http://vault.lab", function () { R.step = 3; drawMission(""); }); }
+  else if (R.step === 3) {
+    add("pre", "== vault.lab ==\nAdmin: Sam\n\"My dog Rex joined us in 2019!\"");
+    add("p", T("4/4: Guess Sam's SSH password (lowercase).|4/4: خمّن كلمة مرور Sam (بحروف صغيرة)."));
+    var inp = add("input", ""); inp.placeholder = "password"; inp.autocapitalize = "off";
+    var check = function () {
+      if (inp.value.trim() === "rex2019") { R.step = 4; $("room").className = "on"; log("> ssh sam@vault.lab  OK"); award("room", 100); drawMission(""); }
+      else { R.left = Math.max(1, R.left - 10); beep(200, .25); drawMission(T("Wrong! -10s. Hint: pet name + year.|خطأ! ناقص 10 ثوانٍ. تلميح: اسم الحيوان + السنة.")); }
+    };
+    inp.onkeydown = function (e) { if (e.key === "Enter") check(); };
+    go("ssh login", check);
+  } else {
+    add("h2", R.step === 4 ? "✅ ACCESS GRANTED" : "🚨 TRACED!");
+    if (R.step === 4) add("p", T("Lesson: a pet name plus a year is easy to guess. Use a long random password and 2FA.|الدرس: اسم حيوانك مع سنة يسهل تخمينه. استخدم كلمة طويلة عشوائية والمصادقة الثنائية."));
+    go(T("Play again|العب مجدداً"), function () { stopRoom(); enterRoom(); });
+  }
+  if (msg) add("p", msg);
+}
+document.addEventListener("keydown", function (e) {
+  if (!$("room").classList.contains("on")) return;
+  if (e.key === "Escape") return stopRoom();
+  if (e.target.tagName === "INPUT" || e.key.length !== 1) return;
+  e.preventDefault();
+  var code = ["for port in range(1024):", "  sock.connect((lab, port))", "decrypting block 0x" + rnd(65535).toString(16), "if response.ok: log(port)"];
+  log(code[rnd(code.length)]); beep(1200, .02);
+});
+$("enter").onclick = $("deskBtn").onclick = enterRoom;
+$("exit").onclick = stopRoom;
+$("snd").onclick = function () {
+  var A = window.AudioContext || window.webkitAudioContext; if (!A) return;
+  R.audio = R.audio || new A(); R.sound = !R.sound; this.textContent = R.sound ? "🔊" : "🔇";
+};
+
 renderAll(); size(); cipher();
 var sections = document.querySelectorAll("section");
 if ("IntersectionObserver" in window) {
@@ -395,3 +720,5 @@ if ("IntersectionObserver" in window) {
 </script>
 </body>
 </html>
+
+    
